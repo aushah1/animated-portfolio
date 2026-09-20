@@ -31,14 +31,14 @@ const About = () => {
             actually{" "}
             <span className="relative">
               building{" "}
-              <span className="hello-float  font-script">
+              <span className="hello-float text-2xl md:text-4xl   font-script">
                 creating, shipping
               </span>
             </span>
             it. Most of my{" "}
             <span className="relative">
               learning{" "}
-              <span className="hello-float font-script ">
+              <span className="hello-float text-2xl md:text-4xl  font-script ">
                 experimenting, improving{" "}
               </span>
             </span>
@@ -47,7 +47,7 @@ const About = () => {
             admit, and then figure out how to fix them. Whether it’s a personal{" "}
             <span className="relative">
               project{" "}
-              <span className="hello-float font-script ">
+              <span className="hello-float text-2xl md:text-4xl  font-script ">
                 products, websites, ideas
               </span>
             </span>{" "}
@@ -56,7 +56,7 @@ const About = () => {
             sure it{" "}
             <span className="relative">
               works{" "}
-              <span className="hello-float font-script ">
+              <span className="hello-float text-2xl md:text-4xl  font-script ">
                 fix it, make it better
               </span>
             </span>{" "}

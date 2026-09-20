@@ -12,6 +12,8 @@ export const projects = [
     background: "/project1.png",
     tags: ["AI", "KUBERNETES", "SANDBOX"],
     year: "2026",
+    liveLink: "",
+    github: "https://github.com/aushah1/capstone",
   },
   {
     id: 2,
@@ -26,20 +28,24 @@ export const projects = [
     background: "/project2.png",
     tags: ["AI", "FULL STACK", "API INTEGRATION"],
     year: "2026",
+    liveLink: "https://ai-combat-battle.onrender.com",
+    github: "https://github.com/aushah1/Ai-battle-arena",
   },
   {
     id: 3,
     number: "03",
-    slug: "fundaura",
-    name: "FUNDAURA",
+    slug: "linkly",
+    name: "LINKLY",
     description:
-      "A crowdfunding platform that connects creators with people willing to support their projects.",
+      "A simple URL shortener that turns long links into short, shareable URLs.",
     longDescription:
-      "FundAura is a full stack crowdfunding platform designed to help creators present their ideas and receive financial support from their community. Users can discover campaigns, explore project details, support creators, and interact with the platform through a streamlined crowdfunding experience.",
+      "Linkly is a URL shortening application that converts long and difficult-to-share links into short, convenient URLs. It allows users to create and manage shortened links while keeping the experience simple and easy to use.",
     image: "/project3.png",
     background: "/project3.png",
-    tags: ["MERN STACK", "CROWDFUNDING", "FULL STACK"],
-    year: "2026",
+    tags: ["URL SHORTENER", "FULL STACK", "API"],
+    year: "2025",
+    liveLink: "https://linkly-nq0d.onrender.com/",
+    github: "https://github.com/aushah1/linkly",
   },
   {
     id: 4,
@@ -54,6 +60,8 @@ export const projects = [
     background: "/project4.png",
     tags: ["SECURITY", "FULL STACK", "PASSWORD MANAGER"],
     year: "2026",
+    liveLink: "https://secu-key.vercel.app/",
+    github: "https://github.com/aushah1/SecuKey",
   },
   {
     id: 5,
@@ -68,5 +76,7 @@ export const projects = [
     background: "/project5.png",
     tags: ["REAL TIME", "MULTIPLAYER", "WEB SOCKETS"],
     year: "2026",
+    liveLink: "https://chess-gameplay.vercel.app",
+    github: "https://github.com/aushah1/Chess-game",
   },
 ];

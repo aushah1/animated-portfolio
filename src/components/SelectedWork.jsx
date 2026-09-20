@@ -24,12 +24,60 @@ const SelectedWork = ({ onSelectProject }) => {
   const rootRef = useRef(null);
   const trackRef = useRef(null);
   const slidesRef = useRef([]);
+  const cursorRef = useRef(null);
+  const quickX = useRef(null);
+  const quickY = useRef(null);
   const { transitionTo } = useViewTransition();
 
   const addSlide = (el) => {
     if (el && !slidesRef.current.includes(el)) slidesRef.current.push(el);
   };
 
+  useLayoutEffect(() => {
+    if (!cursorRef.current) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+
+    gsap.set(cursorRef.current, {
+      xPercent: -50,
+      yPercent: -50,
+      autoAlpha: 0,
+      scale: 0,
+    });
+
+    quickX.current = gsap.quickTo(cursorRef.current, "x", {
+      duration: 0.4,
+      ease: "power3",
+    });
+    quickY.current = gsap.quickTo(cursorRef.current, "y", {
+      duration: 0.4,
+      ease: "power3",
+    });
+
+    const handleMove = (e) => {
+      quickX.current(e.clientX);
+      quickY.current(e.clientY);
+    };
+    window.addEventListener("mousemove", handleMove);
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, []);
+
+  const showCursorLabel = () => {
+    gsap.to(cursorRef.current, {
+      autoAlpha: 1,
+      scale: 1,
+      duration: 0.4,
+      ease: "power3.out",
+    });
+  };
+
+  const hideCursorLabel = () => {
+    gsap.to(cursorRef.current, {
+      autoAlpha: 0,
+      scale: 0,
+      duration: 0.3,
+      ease: "power3.in",
+    });
+  };
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".intro-line span", {
@@ -320,10 +368,12 @@ const SelectedWork = ({ onSelectProject }) => {
 
                 <div className="slide-center flex flex-col items-center gap-5 w-[min(46vw,640px)] max-[900px]:w-[min(72vw,420px)]">
                   <div
-                    className="slide-img-wrap w-full aspect-[4/3] overflow-hidden rounded-md relative bg-transparent"
-                    onClick={() => handleSelect(p)}>
+                    className="slide-img-wrap w-full aspect-[4/3] overflow-hidden rounded-md relative bg-transparent cursor-none"
+                    onClick={() => handleSelect(p)}
+                    onMouseEnter={showCursorLabel}
+                    onMouseLeave={hideCursorLabel}>
                     <div
-                      className="slide-img absolute inset-0 bg-center bg-cover bg-no-repeat [will-change:transform]  [backface-visibility:hidden]"
+                      className="slide-img absolute inset-0 bg-center bg-cover bg-no-repeat [will-change:transform] [backface-visibility:hidden]"
                       style={{ backgroundImage: `url(${p.image})` }}
                     />
                   </div>
@@ -370,6 +420,18 @@ const SelectedWork = ({ onSelectProject }) => {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+      <div
+        ref={cursorRef}
+        className="cursor-follow fixed top-0 left-0 z-[9999] invisible pointer-events-none [will-change:transform]">
+        <div
+          className="cursor-follow-inner flex items-center justify-center rounded-md
+               w-20 h-20 bg-black/80 backdrop-blur-md border border-white/10
+               [mix-blend-mode:difference]">
+          <span className="text-white text-[0.75rem] leading-none font-medium tracking-[0.08em] uppercase text-center px-2">
+            View <br /> <br /> Project
+          </span>
         </div>
       </div>
     </section>

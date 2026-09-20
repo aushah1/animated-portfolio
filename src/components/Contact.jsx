@@ -8,18 +8,17 @@ const Contact = () => {
           That's the work.
           <br />
           Here's the part <span className="opacity-20 italic">where</span>
-          <br />
-          I reach out
+          <br />I reach out
         </h2>
         <div className="flex flex-wrap gap-4">
           <a
             className="bg-brand-orange text-white px-8 py-3 rounded-full font-semibold hover:opacity-90 transition-all text-sm md:text-base"
-            href="mailto:hello@example.com">
+            href="mailto:aushah.gw@gmail.com">
             Drop an Email
           </a>
           <a
             className="border border-white/30 px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition-all flex items-center gap-2 text-sm md:text-base"
-            href="#">
+            href="/resume.pdf">
             Download resume
             <svg
               fill="none"
@@ -35,7 +34,7 @@ const Contact = () => {
           </a>
           <a
             className="border border-white/30 px-8 py-3 rounded-full font-semibold hover:bg-white/10 transition-all text-sm md:text-base"
-            href="#">
+            href="https://www.linkedin.com/in/aushahgw">
             LinkedIn
           </a>
         </div>
