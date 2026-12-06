@@ -4,6 +4,8 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
 import SelectedWork from "./components/SelectedWork";
+import Skills from "./components/Skills";
+import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectPage from "./components/ProjectPage";
@@ -70,7 +72,9 @@ function App() {
           <Hero />
           <Marquee />
           <About />
+          <Skills />
           <SelectedWork onSelectProject={handleSelectProject} />
+          <Achievements />
           <Contact />
         </main>
         <Footer />

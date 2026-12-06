@@ -5,6 +5,8 @@ import { projects } from "../data/projects.js";
 import useViewTransition from "../hooks/useViewTransition";
 
 gsap.registerPlugin(ScrollTrigger);
+// Stops the pin from jumping when the mobile address bar shows or hides.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const VerticalWord = ({ word, className = "" }) => (
   <div
@@ -98,9 +100,15 @@ const SelectedWork = ({ onSelectProject }) => {
       });
 
       const total = slidesRef.current.length;
-      const SEG = 1.8; // scroll "seconds" per slide-to-slide transition
-      const TAIL = 0.5; // extra scroll room so the last transition's scrub can settle
-      const pinDuration = ((total - 1) * SEG + TAIL) * window.innerHeight;
+      const isMobile = window.matchMedia("(max-width: 900px)").matches;
+
+      const SEG = isMobile ? 2.6 : 3.2; // viewport heights per slide (transition + hold)
+      const START = isMobile ? 0.6 : 0.8; // hold on the first slide before moving on
+      const TAIL = isMobile ? 1 : 1.2; // hold on the last slide before unpinning
+      const HOLD = 1.6; // timeline units of stillness after each transition
+
+      const pinDuration = () =>
+        (START + (total - 1) * SEG + TAIL) * window.innerHeight;
 
       // ---- Initial state for every slide ----
       slidesRef.current.forEach((slide, i) => {
@@ -149,13 +157,6 @@ const SelectedWork = ({ onSelectProject }) => {
             scrub: 0.6,
           },
         });
-        // NOTE: these are .fromTo() calls with an explicit visible end-state,
-        // not .from(). Because the elements were already pre-set to their
-        // hidden values via gsap.set() above (for deterministic initial
-        // state), a plain .from() would treat "current inline style" as the
-        // implicit end target — which is the hidden state itself — and the
-        // text would never actually reveal. fromTo() sidesteps that by
-        // declaring both endpoints explicitly.
         tl.fromTo(
           first.querySelector(".slide-bg"),
           { scale: 1.28, yPercent: 10 },
@@ -215,10 +216,9 @@ const SelectedWork = ({ onSelectProject }) => {
       ScrollTrigger.create({
         trigger: ".sw-pin-wrap",
         start: "top top",
-        end: () => `+=${pinDuration}`,
+        end: () => `+=${pinDuration()}`,
         pin: ".sw-stage",
         pinSpacing: true,
-        scrub: 1,
         anticipatePin: 1,
         invalidateOnRefresh: true,
       });
@@ -248,7 +248,8 @@ const SelectedWork = ({ onSelectProject }) => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: ".sw-pin-wrap",
-            start: () => `top+=${(i - 1) * window.innerHeight * SEG} top`,
+            start: () =>
+              `top+=${(START + (i - 1) * SEG) * window.innerHeight} top`,
             end: () => `+=${window.innerHeight * SEG}`,
             scrub: 1,
             invalidateOnRefresh: true,
@@ -294,6 +295,8 @@ const SelectedWork = ({ onSelectProject }) => {
           .to(desc, { y: 0, opacity: 1, duration: 0.5 }, 0.6)
           .to(tags, { x: 0, opacity: 1, duration: 0.45, stagger: 0.08 }, 0.65)
           .to(year, { opacity: 1, duration: 0.4 }, 0.75);
+
+        tl.to({}, { duration: HOLD });
       });
 
       // ---- Subtle continuous parallax on each slide's bg ----
@@ -305,7 +308,7 @@ const SelectedWork = ({ onSelectProject }) => {
           scrollTrigger: {
             trigger: ".sw-pin-wrap",
             start: "top top",
-            end: () => `+=${pinDuration}`,
+            end: () => `+=${pinDuration()}`,
             scrub: true,
           },
         });
@@ -341,7 +344,7 @@ const SelectedWork = ({ onSelectProject }) => {
       </div>
 
       <div className="sw-pin-wrap relative w-full" ref={trackRef}>
-        <div className="sw-stage relative h-screen w-screen overflow-hidden bg-[#0b0b0b]">
+        <div className="sw-stage relative h-[100svh] w-screen overflow-hidden bg-[#0b0b0b]">
           {projects.map((p, i) => (
             <div
               key={p.id}
@@ -353,9 +356,9 @@ const SelectedWork = ({ onSelectProject }) => {
               />
               <div className="slide-scrim absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,11,11,0.35)_0%,rgba(11,11,11,0.78)_60%,rgba(11,11,11,0.92)_100%)] z-[2] pointer-events-none" />
 
-              <div className="slide-content absolute inset-0 z-[3] grid grid-cols-[1fr_auto_1fr] items-center px-[3vw] gap-[3vw] max-[900px]:grid-cols-[auto_1fr_auto] max-[900px]:px-[5vw] max-[900px]:gap-4">
+              <div className="slide-content absolute inset-0 z-[3] grid grid-cols-[1fr_auto_1fr] items-center px-[3vw] gap-[3vw] max-[900px]:grid-cols-1 max-[900px]:content-center max-[900px]:justify-items-center max-[900px]:px-[5vw] max-[900px]:gap-5">
                 <div className="slide-name-wrap relative overflow-hidden justify-self-start">
-                  <div className="slide-name font-medium tracking-[-0.03em] text-[clamp(2.4rem,5.5vw,6.2rem)] leading-none text-[#f4f2ee] flex overflow-hidden">
+                  <div className="slide-name font-medium tracking-[-0.03em] text-[clamp(2.4rem,5.5vw,6.2rem)] max-[900px]:text-[clamp(1.8rem,9vw,3rem)] max-[900px]:flex-wrap max-[900px]:justify-center leading-none text-[#f4f2ee] flex overflow-hidden">
                     {p.name.split("").map((ch, idx) => (
                       <span
                         key={idx}
@@ -368,7 +371,7 @@ const SelectedWork = ({ onSelectProject }) => {
 
                 <div className="slide-center flex flex-col items-center gap-5 w-[min(46vw,640px)] max-[900px]:w-[min(72vw,420px)]">
                   <div
-                    className="slide-img-wrap w-full aspect-[4/3] overflow-hidden rounded-md relative bg-transparent cursor-none"
+                    className="slide-img-wrap w-full aspect-[4/3] max-[900px]:aspect-[1/1] overflow-hidden rounded-md relative bg-transparent cursor-none"
                     onClick={() => handleSelect(p)}
                     onMouseEnter={showCursorLabel}
                     onMouseLeave={hideCursorLabel}>
@@ -380,10 +383,15 @@ const SelectedWork = ({ onSelectProject }) => {
                   <p className="slide-desc font-normal text-[clamp(0.95rem,1.15vw,1.15rem)] leading-[1.4] text-[#f4f2ee] text-center max-w-[34ch] m-0">
                     {p.description}
                   </p>
+                  <button
+                    onClick={() => handleSelect(p)}
+                    className="hidden [@media(hover:none)]:block mt-1 px-5 py-2 border border-white/30 rounded-full text-[0.75rem] tracking-[0.12em] uppercase text-[#f4f2ee]">
+                    View Project
+                  </button>
                 </div>
 
-                <div className="slide-num-wrap overflow-hidden justify-self-end">
-                  <div className="slide-num font-normal text-[clamp(2.2rem,5vw,5.6rem)] leading-none text-[#f4f2ee] tracking-[-0.02em] flex">
+                <div className="slide-num-wrap overflow-hidden justify-self-end max-[900px]:absolute max-[900px]:top-6 max-[900px]:right-[5vw]">
+                  <div className="slide-num font-normal text-[clamp(2.2rem,5vw,5.6rem)] max-[900px]:text-3xl leading-none text-[#f4f2ee] tracking-[-0.02em] flex">
                     {p.number.split("").map((ch, idx) => (
                       <span
                         key={idx}
