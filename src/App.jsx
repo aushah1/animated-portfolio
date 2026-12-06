@@ -68,15 +68,13 @@ function App() {
       />
       <div className="relative z-10">
         <Header />
-        <main>
-          <Hero />
-          <Marquee />
-          <About />
-          <Skills />
-          <SelectedWork onSelectProject={handleSelectProject} />
-          <Achievements />
-          <Contact />
-        </main>
+        <Hero />
+        <Marquee />
+        <About />
+        <Skills />
+        <SelectedWork onSelectProject={handleSelectProject} />
+        <Achievements />
+        <Contact />
         <Footer />
       </div>
     </div>

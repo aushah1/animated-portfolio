@@ -356,9 +356,11 @@ const SelectedWork = ({ onSelectProject }) => {
               />
               <div className="slide-scrim absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,11,11,0.35)_0%,rgba(11,11,11,0.78)_60%,rgba(11,11,11,0.92)_100%)] z-[2] pointer-events-none" />
 
-              <div className="slide-content absolute inset-0 z-[3] grid grid-cols-[1fr_auto_1fr] items-center px-[3vw] gap-[3vw] max-[900px]:grid-cols-1 max-[900px]:content-center max-[900px]:justify-items-center max-[900px]:px-[5vw] max-[900px]:gap-5">
-                <div className="slide-name-wrap relative overflow-hidden justify-self-start">
-                  <div className="slide-name font-medium tracking-[-0.03em] text-[clamp(2.4rem,5.5vw,6.2rem)] max-[900px]:text-[clamp(1.8rem,9vw,3rem)] max-[900px]:flex-wrap max-[900px]:justify-center leading-none text-[#f4f2ee] flex overflow-hidden">
+              <div
+                className="slide-content absolute inset-0 z-[3] grid grid-cols-[1fr_auto_1fr] items-center px-[3vw] gap-[3vw]
+  max-[900px]:grid-cols-[1fr_auto] max-[900px]:content-center max-[900px]:items-center max-[900px]:px-[5vw] max-[900px]:gap-x-4 max-[900px]:gap-y-6">
+                <div className="slide-name-wrap relative overflow-hidden justify-self-start min-w-0 max-[900px]:order-1">
+                  <div className="slide-name font-medium tracking-[-0.03em] text-[clamp(2.2rem,5vw,5.6rem)] max-[900px]:text-[clamp(1.6rem,7vw,2.6rem)] leading-none text-[#f4f2ee] flex overflow-hidden">
                     {p.name.split("").map((ch, idx) => (
                       <span
                         key={idx}
@@ -369,7 +371,7 @@ const SelectedWork = ({ onSelectProject }) => {
                   </div>
                 </div>
 
-                <div className="slide-center flex flex-col items-center gap-5 w-[min(46vw,640px)] max-[900px]:w-[min(72vw,420px)]">
+                <div className="slide-center flex flex-col items-center gap-5 w-[min(46vw,640px)] max-[900px]:w-[min(72vw,420px)] max-[900px]:order-3 max-[900px]:col-span-2 max-[900px]:justify-self-center">
                   <div
                     className="slide-img-wrap w-full aspect-[4/3] max-[900px]:aspect-[1/1] overflow-hidden rounded-md relative bg-transparent cursor-none"
                     onClick={() => handleSelect(p)}
@@ -390,8 +392,8 @@ const SelectedWork = ({ onSelectProject }) => {
                   </button>
                 </div>
 
-                <div className="slide-num-wrap overflow-hidden justify-self-end max-[900px]:absolute max-[900px]:top-6 max-[900px]:right-[5vw]">
-                  <div className="slide-num font-normal text-[clamp(2.2rem,5vw,5.6rem)] max-[900px]:text-3xl leading-none text-[#f4f2ee] tracking-[-0.02em] flex">
+                <div className="slide-num-wrap overflow-hidden justify-self-end max-[900px]:order-2">
+                  <div className="slide-num font-normal text-[clamp(2.2rem,5vw,5.6rem)] max-[900px]:text-[clamp(1.6rem,7vw,2.6rem)] leading-none text-[#f4f2ee] tracking-[-0.02em] flex">
                     {p.number.split("").map((ch, idx) => (
                       <span
                         key={idx}
@@ -403,7 +405,7 @@ const SelectedWork = ({ onSelectProject }) => {
                 </div>
               </div>
 
-              <ul className="slide-tags absolute left-[3vw] bottom-[3vw] z-[4] list-none p-0 m-0 flex flex-col gap-2 max-[900px]:left-[5vw] max-[900px]:bottom-16">
+              <ul className="slide-tags absolute left-[3vw] bottom-[3vw] z-[4] list-none p-0 m-0 flex flex-col gap-2 max-[900px]:hidden">
                 {p.tags.map((t, idx) => (
                   <li
                     key={idx}
@@ -413,7 +415,9 @@ const SelectedWork = ({ onSelectProject }) => {
                 ))}
               </ul>
 
-              <div className="slide-year absolute left-1/2 bottom-[3vw] -translate-x-1/2 z-[4] text-[0.85rem] tracking-[0.08em] text-[#f4f2ee] max-[900px]:bottom-[1.2rem]">
+              <div
+                className="slide-year absolute left-1/2 -translate-x-1/2 bottom-[3vw] z-[4] text-[0.85rem] tracking-[0.08em] text-[#f4f2ee]
+  max-[900px]:left-[5vw] max-[900px]:translate-x-0 max-[900px]:bottom-16">
                 {p.year}
               </div>
 

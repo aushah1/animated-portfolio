@@ -28,13 +28,20 @@ html,
 body,
 #root {
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   background-color: #181919;
   color: #ebebeb;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: "DM Sans", sans-serif;
+}
+
+.text-brand-yellow {
+  color: #ffb705;
+  font-weight: 700;
 }
 
 h1,
@@ -101,8 +108,18 @@ h3 {
   font-style: normal;
   bottom: 30px;
   left: 60px;
-  width: 100%;
+  /* width: 100%; */
+  width: max-content;
+  max-width: 80vw;
+  left: 20px;
   text-wrap: nowrap;
+}
+
+/* 722px breakpoint */
+@media (max-width: 722px) {
+  .hello-float {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

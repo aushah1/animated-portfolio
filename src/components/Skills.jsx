@@ -28,13 +28,13 @@ const skillGroups = [
 const Skills = () => (
   <section
     id="skills"
-    className="  flex flex-col items-center justify-between gap-20 py-48 px-6 md:px-12 lg:px-20 max-w-9xl md:py-24">
-    <div className="flex self-start  justify-between md:col-span-4 w-full">
+    className="flex flex-col items-center justify-between gap-20 py-48 px-6 md:px-12 lg:px-20 max-w-9xl md:py-24">
+    <div className="flex self-start gap-2 sm:gap-8 flex-col sm:flex-row justify-between md:col-span-4 w-full">
       <h2 className="text-4xl md:text-7xl font-bold text-brand-yellow uppercase">
         SKILLS
       </h2>
 
-      <p className="mt-2 max-w-md  text-[15px] leading-6 text-[#a8a8a8]">
+      <p className="max-w-md text-[11px] md:text-[15px] md:leading-6 text-[#a8a8a8]">
         Core web fundamentals, modern React frameworks, and the Node/MongoDB
         backend stack I use to ship products end to end.
       </p>
@@ -47,10 +47,10 @@ const Skills = () => (
           className="flex h-full flex-col justify-between gap-6 rounded-xl border border-[#2e3030] bg-[#1f2020] p-6">
           <header className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-2xl font-bold text-[#ebebeb]">
+              <h3 className="text-[2.5rem] font-bold text-[#ebebeb]">
                 {group.title}
               </h3>
-              <p className="mt-1 text-xs font-medium text-[#f5b800]">
+              <p className="mt-1 text-[1rem] font-medium text-[#f5b800]">
                 {group.subtitle}
               </p>
             </div>
@@ -65,7 +65,7 @@ const Skills = () => (
             {group.skills.map((skill) => (
               <li
                 key={skill.name}
-                className="inline-flex items-center gap-2 rounded-full border border-[#2e3030] bg-[#242525] px-4 py-2 text-sm text-[#ebebeb]">
+                className="inline-flex items-center gap-2 rounded-full border border-[#2e3030] bg-[#242525] px-4 py-2 text-[1rem] text-[#ebebeb]">
                 <span
                   className="material-symbols-outlined text-base text-[#f5b800]"
                   aria-hidden="true">
