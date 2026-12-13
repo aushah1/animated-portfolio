@@ -85,7 +85,7 @@ const Achievements = () => {
       id="achievements"
       className="flex flex-col items-center justify-between gap-20 py-44 px-6 md:px-8 lg:px-20 max-w-9xl md:py-24">
       <div className="flex self-start gap-2 sm:gap-8 flex-col md:flex-row justify-between md:col-span-4 w-full">
-        <h2 className="text-6xl md:text-5xl lg:text-7xl font-bold text-brand-yellow uppercase">
+        <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold text-brand-yellow uppercase">
           ACHIEVEMENTS
         </h2>
         <p className="max-w-md text-[15px] md:leading-6 text-[#a8a8a8]">

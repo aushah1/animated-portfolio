@@ -331,16 +331,17 @@ const SelectedWork = ({ onSelectProject }) => {
   return (
     <section
       ref={rootRef}
+      id="projects"
       className="sw-root relative bg-[#0b0b0b] text-[#f4f2ee] overflow-hidden">
-      <div className="top flex justify-between lg:p-20 p-8  bg-[#121210]">
-        <p className=" w-1/2 lg:w-1/3 text-xs md:text-sm lg:text-base">
+      <div className="top flex flex-col md:flex-row gap-4 justify-between lg:p-20 p-8  bg-[#121210]">
+        <h3 className="text-4xl md:text-5xl lg:text-7xl  text-brand-yellow">
+          Selected Work
+        </h3>
+        <p className=" md:w-1/2 lg:w-1/3 text-xs md:text-sm lg:text-base">
           A collection of projects I’ve built along the way, from experiments
           that started with a random idea to products that pushed me to learn,
           rethink, and build better.
         </p>
-        <h3 className="text-4xl md:text-5xl lg:text-7xl text-center ">
-          Selected Work
-        </h3>
       </div>
 
       <div className="sw-pin-wrap relative w-full" ref={trackRef}>

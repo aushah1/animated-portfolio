@@ -49,7 +49,7 @@ const Header = () => {
             </a>
             <a
               className="hover:text-brand-orange transition-colors"
-              href="#work"
+              href="#projects"
               onClick={() => setIsMenuOpen(false)}>
               Projects
             </a>
